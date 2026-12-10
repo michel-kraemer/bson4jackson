@@ -235,6 +235,25 @@ public class BsonParserTest {
     }
 
     /**
+     * Test if an ObjectId is parsed correctly when its random value and
+     * its counter contain bytes that are greater than or equal to 0x80
+     */
+    @Test
+    public void parseObjectIdWithHighBytes() {
+        org.bson.types.ObjectId expected =
+                new org.bson.types.ObjectId("5f8a7b6c7f80ff80fe01ff80");
+        BSONObject o = new BasicBSONObject();
+        o.put("ObjectId", expected);
+
+        Map<?, ?> data = parseBsonObject(o);
+        ObjectId oid = (ObjectId)data.get("ObjectId");
+        assertEquals(0x5f8a7b6c, oid.getTimestamp());
+        assertEquals(0x7f80ff, oid.getRandomValue1());
+        assertEquals((short)0x80fe, oid.getRandomValue2());
+        assertEquals(0x01ff80, oid.getCounter());
+    }
+
+    /**
      * Test if undefined values are deserialized correct (i.e. if they
      * are skipped if the object is deserialized into a {@link Map})
      */
