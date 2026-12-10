@@ -599,9 +599,12 @@ public class BsonParser extends ParserBase {
      */
     protected ObjectId readObjectId() throws IOException {
         int timestamp = ByteOrderUtil.flip(_in.readInt());
-        int randomValue1 = _in.readByte() << 16 | _in.readByte() << 8 | _in.readByte();
-        short randomValue2 = (short)(_in.readByte() << 8 | _in.readByte());
-        int counter = _in.readByte() << 16 | _in.readByte() << 8 | _in.readByte();
+        int randomValue1 = _in.readUnsignedByte() << 16 |
+                _in.readUnsignedByte() << 8 | _in.readUnsignedByte();
+        short randomValue2 = (short)(_in.readUnsignedByte() << 8 |
+                _in.readUnsignedByte());
+        int counter = _in.readUnsignedByte() << 16 |
+                _in.readUnsignedByte() << 8 | _in.readUnsignedByte();
         return new ObjectId(timestamp, counter, randomValue1, randomValue2);
     }
 
